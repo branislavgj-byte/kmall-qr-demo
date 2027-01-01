@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="mk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>К Мол Ѓорче Петров — Викенд акции и директориум</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --dark: #111827;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --flash-bg: #fef3c7;
+      --flash-fg: #92400e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--dark); padding: 14px; max-width: 580px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, var(--brand-dark) 100%);
+      color: #fff; border-radius: 16px; padding: 18px 16px; margin-bottom: 12px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .demo-pill {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(255,255,255,0.16); padding: 4px 9px; border-radius: 999px;
+    }
+    .zone-pill {
+      font-size: 11px; background: rgba(255,255,255,0.18); color: #f0fdfa;
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .hero h1 { font-size: 20px; line-height: 1.25; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: #ccfbf1; }
+
+    .toolbar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .search-input {
+      flex: 1; min-width: 200px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--dark);
+    }
+    .search-input:focus { outline: 2px solid var(--brand); border-color: transparent; }
+    .btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0 12px; height: 38px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--dark);
+    }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+    .editor {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .editor.open { display: block; }
+    .editor h3 { font-size: 14px; margin-bottom: 10px; }
+    .editor-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f9fafb; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 12px; background: #fff; color: var(--dark);
+    }
+    .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .mini-list { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; max-height: 220px; overflow-y: auto; }
+    .mini-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 12px;
+    }
+    .mini-btns { display: flex; gap: 6px; }
+    .mini-btn { padding: 3px 8px; font-size: 11px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+
+    .filters {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--dark);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 14px 0 8px;
+    }
+    .section-head h2 { font-size: 15px; }
+    .section-head span { font-size: 12px; color: var(--muted); }
+
+    .card {
+      background: var(--surface); border-radius: 14px; padding: 14px; margin-bottom: 10px;
+      border: 1px solid var(--border); border-left: 4px solid var(--brand);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .store { font-size: 15px; font-weight: 700; }
+    .loc { font-size: 12px; color: var(--muted); }
+    .badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .badge {
+      background: var(--ok-bg); color: var(--ok-fg); font-weight: 700;
+      font-size: 12px; padding: 4px 9px; border-radius: 8px; white-space: nowrap;
+    }
+    .flash {
+      background: var(--flash-bg); color: var(--flash-fg); font-weight: 700;
+      font-size: 10px; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+    }
+    .desc { font-size: 13px; color: #374151; line-height: 1.4; margin-bottom: 10px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+    .map-link {
+      color: var(--brand-dark); font-weight: 600; text-decoration: none;
+      background: #ccfbf1; padding: 5px 9px; border-radius: 8px;
+    }
+
+    .floor-group { margin-bottom: 14px; }
+    .floor-title {
+      font-size: 12px; font-weight: 700; color: var(--brand-dark); text-transform: uppercase;
+      letter-spacing: 0.04em; margin: 10px 0 6px 4px;
+    }
+    .stores-box {
+      background: var(--surface); border-radius: 14px; border: 1px solid var(--border); overflow: hidden;
+    }
+    .store-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13px;
+    }
+    .store-row:last-child { border-bottom: none; }
+    .store-row small { display: block; color: var(--muted); font-size: 11px; }
+    .hours { font-size: 11px; color: var(--muted); font-weight: 600; text-align: right; white-space: nowrap; line-height: 1.35; }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--dark); color: #fff; padding: 9px 14px; border-radius: 10px;
+      font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+
+    .footer { text-align: center; font-size: 11px; color: var(--muted); margin: 18px 0 8px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="demo-pill">К Мол • Директориум</span>
+      <span class="zone-pill" id="zoneLabel">Зона: главен влез</span>
+    </div>
+    <h1>К Мол Ѓорче Петров</h1>
+    <p>16 локали на 3 нивоа • без инсталација</p>
+  </header>
+
+  <div class="toolbar">
+    <input id="searchInput" class="search-input" type="search" placeholder="Пребарај продавница, категорија или акција...">
+    <button id="toggleEditorBtn" class="btn primary" type="button">Уреди</button>
+    <button id="shareBtn" class="btn" type="button">Копирај линк</button>
+  </div>
+
+  <section id="editorPanel" class="editor" aria-label="Уредник на податоци">
+    <h3>Визуелен уредник (се чува во прелистувачот)</h3>
+    <div class="editor-tabs">
+      <button class="tab-btn active" data-tab="stores" type="button">Локали</button>
+      <button class="tab-btn" data-tab="deals" type="button">Акции</button>
+    </div>
+
+    <div id="storeEditor" style="display: block;">
+      <div class="form-grid">
+        <input id="sName" class="field" placeholder="Име на локал (на пр. Зегин)">
+        <select id="sFloor" class="field">
+          <option value="-1">Ниво -1</option>
+          <option value="0">Приземје</option>
+          <option value="1">1 кат</option>
+        </select>
+        <input id="sCat" class="field" placeholder="Категорија (на пр. Аптека)">
+        <input id="sWk" class="field" placeholder="Пон–Саб (на пр. 10:00 – 22:00)">
+        <input id="sSun" class="field full" placeholder="Недела (на пр. 10:00 – 20:00)">
+      </div>
+      <div class="editor-actions">
+        <button id="saveStoreBtn" class="btn primary" type="button">Зачувај локал</button>
+        <button id="cancelStoreBtn" class="btn" type="button">Откажи</button>
+      </div>
+      <div id="storeMiniList" class="mini-list">
+        <div class="mini-item">
+          <span><strong>ДМ</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(0)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(0)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Зегин</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(1)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(1)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Слаткара</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(2)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(2)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Сара Фешн</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(3)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(3)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Сара Фешн Хоум</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(4)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(4)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>КАМ Маркет</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(5)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(5)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>ЛЛ Гурмет</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(6)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(6)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Цвеќара</strong> (Ниво -1)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(7)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(7)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Синсеј</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(8)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(8)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Спорт Реалити</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(9)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(9)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Менувачница</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(10)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(10)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Оптика</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(11)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(11)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Тобако</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(12)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(12)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Офис Плус</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(13)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(13)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Кафетерија</strong> (Приземје)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(14)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(14)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Пепко</strong> (1 кат)</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(15)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(15)">Избриши</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dealEditor" style="display: none;">
+      <div class="form-grid">
+        <input id="dStore" class="field" placeholder="Име на бренд / локал">
+        <select id="dFloor" class="field">
+          <option value="-1">Ниво -1</option>
+          <option value="0">Приземје</option>
+          <option value="1">1 кат</option>
+        </select>
+        <input id="dBadge" class="field" placeholder="Ознака (на пр. -25%)">
+        <input id="dFlash" class="field" placeholder="Рок-акција (опционално)">
+        <input id="dValid" class="field" placeholder="Важи до (на пр. До недела)">
+        <input id="dDesc" class="field full" placeholder="Краток опис на акцијата">
+      </div>
+      <div class="editor-actions">
+        <button id="saveDealBtn" class="btn primary" type="button">Зачувај акција</button>
+        <button id="cancelDealBtn" class="btn" type="button">Откажи</button>
+      </div>
+      <div id="dealMiniList" class="mini-list">
+        <div class="mini-item">
+          <span><strong>КАМ Маркет</strong> — Викенд акција</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditDeal(0)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteDeal(0)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>ДМ</strong> — Промо</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditDeal(1)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteDeal(1)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Синсеј</strong> — Сезонско</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditDeal(2)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteDeal(2)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Спорт Реалити</strong> — Акција</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditDeal(3)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteDeal(3)">Избриши</button>
+          </div>
+        </div>
+      
+        <div class="mini-item">
+          <span><strong>Пепко</strong> — Топ понуда</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditDeal(4)">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteDeal(4)">Избриши</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-actions" style="border-top:1px solid var(--border); padding-top:10px; margin-top:12px;">
+      <button id="downloadHtmlBtn" class="btn" type="button">Преземи ажуриран index.html</button>
+      <button id="exportJsonBtn" class="btn" type="button">Извези JSON</button>
+      <button id="resetDataBtn" class="btn danger" type="button">Ресетирај</button>
+    </div>
+  </section>
+
+  <div class="filters" id="filters">
+    <button class="chip" data-floor="all">Сите нивоа</button>
+    <button class="chip active" data-floor="-1">Ниво -1</button>
+    <button class="chip" data-floor="0">Приземје</button>
+    <button class="chip" data-floor="1">1 кат</button>
+  </div>
+
+  <div class="section-head">
+    <h2>Пример викенд-понуди</h2>
+    <span id="dealsCount">2 понуди</span>
+  </div>
+  <div id="dealsList">
+        <article class="card">
+          <div class="card-top">
+            <div><div class="store">КАМ Маркет</div><div class="loc">Ниво -1</div></div>
+            <div class="badges">
+              <span class="badge">Викенд акција</span>
+              <span class="flash">Отвора од 08:00</span>
+            </div>
+          </div>
+          <p class="desc">Пример: Неделни акции на свежи производи, кафе и основни намирници.</p>
+          <div class="card-foot">
+            <span>Пон–Саб 08:00–22:00</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=K%20Mall%20Gjorce%20Petrov%20Skopje" target="_blank" rel="noopener">Мапа</a>
+          </div>
+        </article>
+      
+        <article class="card">
+          <div class="card-top">
+            <div><div class="store">ДМ</div><div class="loc">Ниво -1</div></div>
+            <div class="badges">
+              <span class="badge">Промо</span>
+              
+            </div>
+          </div>
+          <p class="desc">Пример: Попусти на зимска нега, козметика и производи за домаќинство.</p>
+          <div class="card-foot">
+            <span>До недела</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=K%20Mall%20Gjorce%20Petrov%20Skopje" target="_blank" rel="noopener">Мапа</a>
+          </div>
+        </article>
+      </div>
+
+  <div class="section-head">
+    <h2>Сите продавници и работно време</h2>
+    <span id="storesCount">8 локали</span>
+  </div>
+  <div id="storesContainer">
+          <div class="floor-group">
+            <div class="floor-title">Ниво -1 (8)</div>
+            <div class="stores-box">
+              
+                <div class="store-row">
+                  <div><strong>ДМ</strong><small>Дрогерија</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>Зегин</strong><small>Аптека</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>Слаткара</strong><small>Храна и слатки</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>Сара Фешн</strong><small>Мода</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>Сара Фешн Хоум</strong><small>Дом и декор</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>КАМ Маркет</strong><small>Супермаркет</small></div>
+                  <span class="hours">Пон–Саб: 08:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>ЛЛ Гурмет</strong><small>Храна</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+                <div class="store-row">
+                  <div><strong>Цвеќара</strong><small>Цвеќе и подароци</small></div>
+                  <span class="hours">Пон–Саб: 10:00 – 22:00<br>Нед: 10:00 – 20:00</span>
+                </div>
+              
+            </div>
+          </div>
+        </div>
+
+  <footer class="footer">
+    Интерактивен прототип за К Мол Ѓорче Петров<br>
+    Следен чекор: поврзување со Viber канал и динамични QR-кодови
+  </footer>
+
+  <div id="toast" class="toast">Акцијата е зачувана</div>
+
+  <script>
+    const STORAGE_KEY = "kmall_dir_v6";
+    const FLOOR_NAMES = { "-1": "Ниво -1", "0": "Приземје", "1": "1 кат" };
+
+    const DEFAULT_DATA = {"deals":[{"store":"КАМ Маркет","floor":"-1","badge":"Викенд акција","flash":"Отвора од 08:00","desc":"Пример: Неделни акции на свежи производи, кафе и основни намирници.","valid":"Пон–Саб 08:00–22:00"},{"store":"ДМ","floor":"-1","badge":"Промо","flash":"","desc":"Пример: Попусти на зимска нега, козметика и производи за домаќинство.","valid":"До недела"},{"store":"Синсеј","floor":"0","badge":"Сезонско","flash":"","valid":"До недела","desc":"Сезонски намалувања на облека за целото семејство."},{"store":"Спорт Реалити","floor":"0","badge":"Акција","flash":"","valid":"Цел викенд","desc":"Попусти на патики, тренерки и зимска спортска опрема."},{"store":"Пепко","floor":"1","badge":"Топ понуда","flash":"","valid":"До недела","desc":"Попуст на најпродаваните артикли само овој викенд"}],"stores":[{"name":"ДМ","floor":"-1","cat":"Дрогерија","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Зегин","floor":"-1","cat":"Аптека","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Слаткара","floor":"-1","cat":"Храна и слатки","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Сара Фешн","floor":"-1","cat":"Мода","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Сара Фешн Хоум","floor":"-1","cat":"Дом и декор","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"КАМ Маркет","floor":"-1","cat":"Супермаркет","wk":"08:00 – 22:00","sun":"10:00 – 20:00"},{"name":"ЛЛ Гурмет","floor":"-1","cat":"Храна","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Цвеќара","floor":"-1","cat":"Цвеќе и подароци","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Синсеј","floor":"0","cat":"Мода","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Спорт Реалити","floor":"0","cat":"Спортска опрема","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Менувачница","floor":"0","cat":"Услуги","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Оптика","floor":"0","cat":"Здравје и мода","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Тобако","floor":"0","cat":"Киоск / Тобако","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Офис Плус","floor":"0","cat":"Канцелариски материјал","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Кафетерија","floor":"0","cat":"Кафе и пијалоци","wk":"10:00 – 22:00","sun":"10:00 – 20:00"},{"name":"Пепко","floor":"1","cat":"Облека и дом","wk":"10:00 – 22:00","sun":"10:00 – 20:00"}]}; const __UNUSED = {
+      deals: [
+        { store: "КАМ Маркет", floor: "-1", badge: "Викенд акција", flash: "Отвора од 08:00", desc: "Пример: Неделни акции на свежи производи, кафе и основни намирници.", valid: "Пон–Саб 08:00–22:00" },
+        { store: "ДМ", floor: "-1", badge: "Промо", flash: "", desc: "Пример: Попусти на зимска нега, козметика и производи за домаќинство.", valid: "До недела" },
+        { store: "Синсеј", floor: "0", badge: "Сезонско", flash: "", desc: "Пример: Нови колекции и сезонски намалувања на облека за целото семејство.", valid: "До недела" },
+        { store: "Спорт Реалити", floor: "0", badge: "Акција", flash: "", desc: "Пример: Попусти на патики, тренерки и зимска спортска опрема.", valid: "Цел викенд" },
+        { store: "Пепко", floor: "1", badge: "Топ понуда", flash: "", desc: "Пример: Понуди на детска облека, декор и додатоци за домот.", valid: "До недела" }
+      ],
+      stores: [
+        { name: "ДМ", floor: "-1", cat: "Дрогерија", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Зегин", floor: "-1", cat: "Аптека", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Слаткара", floor: "-1", cat: "Храна и слатки", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Сара Фешн", floor: "-1", cat: "Мода", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Сара Фешн Хоум", floor: "-1", cat: "Дом и декор", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "КАМ Маркет", floor: "-1", cat: "Супермаркет", wk: "08:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Готвени јадења", floor: "-1", cat: "Храна", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Цвеќара", floor: "-1", cat: "Цвеќе и подароци", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Синсеј", floor: "0", cat: "Мода", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Спорт Реалити", floor: "0", cat: "Спортска опрема", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Менувачница", floor: "0", cat: "Услуги", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Оптика", floor: "0", cat: "Здравје и мода", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Тобако", floor: "0", cat: "Киоск / Тобако", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Офис Плус", floor: "0", cat: "Канцелариски материјал", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Кафетерија", floor: "0", cat: "Кафе и пијалоци", wk: "10:00 – 22:00", sun: "10:00 – 20:00" },
+        { name: "Пепко", floor: "1", cat: "Облека и дом", wk: "10:00 – 22:00", sun: "10:00 – 20:00" }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          deals: Array.isArray(parsed.deals) ? parsed.deals : structuredClone(DEFAULT_DATA.deals),
+          stores: Array.isArray(parsed.stores) ? parsed.stores : structuredClone(DEFAULT_DATA.stores)
+        };
+      } catch (_) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadState();
+    let activeFloor = "all";
+    let queryText = "";
+    let editStoreIdx = null;
+    let editDealIdx = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function saveState(msg = "Зачувано локално") {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      showToast(msg);
+    }
+
+    const zoneMap = { parking: "Зона: паркинг табла", vlez: "Зона: главен влез", kasa: "Зона: на каса" };
+    const zoneParam = (new URLSearchParams(window.location.search).get("zone") || "").toLowerCase();
+    if (zoneMap[zoneParam]) document.getElementById("zoneLabel").textContent = zoneMap[zoneParam];
+
+    function renderDeals() {
+      const list = document.getElementById("dealsList");
+      const filtered = state.deals.filter(d => {
+        const floorOk = activeFloor === "all" || d.floor === activeFloor;
+        const hay = (d.store + " " + d.desc + " " + FLOOR_NAMES[d.floor]).toLowerCase();
+        return floorOk && (!queryText || hay.includes(queryText));
+      });
+      document.getElementById("dealsCount").textContent = filtered.length === 1 ? "1 понуда" : `${filtered.length} понуди`;
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card"><div class="desc" style="margin:0">Нема понуди за избраниот филтер.</div></div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(d => `
+        <article class="card">
+          <div class="card-top">
+            <div><div class="store">${d.store}</div><div class="loc">${FLOOR_NAMES[d.floor] || ""}</div></div>
+            <div class="badges">
+              <span class="badge">${d.badge || "Акција"}</span>
+              ${d.flash ? `<span class="flash">${d.flash}</span>` : ""}
+            </div>
+          </div>
+          <p class="desc">${d.desc || ""}</p>
+          <div class="card-foot">
+            <span>${d.valid || ""}</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('K Mall Gjorce Petrov Skopje')}" target="_blank" rel="noopener">Мапа</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderStores() {
+      const container = document.getElementById("storesContainer");
+      const filtered = state.stores.filter(s => {
+        const floorOk = activeFloor === "all" || s.floor === activeFloor;
+        const hay = (s.name + " " + s.cat + " " + FLOOR_NAMES[s.floor]).toLowerCase();
+        return floorOk && (!queryText || hay.includes(queryText));
+      });
+      document.getElementById("storesCount").textContent = filtered.length === 1 ? "1 локал" : `${filtered.length} локали`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="stores-box"><div class="store-row">Нема пронајдено локали.</div></div>`;
+        return;
+      }
+      container.innerHTML = ["-1", "0", "1"].map(fl => {
+        const items = filtered.filter(s => s.floor === fl);
+        if (!items.length) return "";
+        return `
+          <div class="floor-group">
+            <div class="floor-title">${FLOOR_NAMES[fl]} (${items.length})</div>
+            <div class="stores-box">
+              ${items.map(s => `
+                <div class="store-row">
+                  <div><strong>${s.name}</strong><small>${s.cat}</small></div>
+                  <span class="hours">Пон–Саб: ${s.wk}<br/>Нед: ${s.sun}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderEditorLists() {
+      document.getElementById("storeMiniList").innerHTML = state.stores.map((s, i) => `
+        <div class="mini-item">
+          <span><strong>${s.name}</strong> (${FLOOR_NAMES[s.floor] || s.floor})</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditStore(${i})">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteStore(${i})">Избриши</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("dealMiniList").innerHTML = state.deals.map((d, i) => `
+        <div class="mini-item">
+          <span><strong>${d.store}</strong> — ${d.badge}</span>
+          <div class="mini-btns">
+            <button class="mini-btn" type="button" onclick="startEditDeal(${i})">Измени</button>
+            <button class="mini-btn" type="button" onclick="deleteDeal(${i})">Избриши</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.startEditStore = function(i) {
+      const s = state.stores[i];
+      editStoreIdx = i;
+      sName.value = s.name; sFloor.value = s.floor; sCat.value = s.cat; sWk.value = s.wk; sSun.value = s.sun;
+    };
+    window.deleteStore = function(i) {
+      state.stores.splice(i, 1);
+      if (editStoreIdx === i) editStoreIdx = null;
+      saveState("Локалот е избришан");
+    };
+    window.startEditDeal = function(i) {
+      const d = state.deals[i];
+      editDealIdx = i;
+      dStore.value = d.store; dFloor.value = d.floor; dBadge.value = d.badge; dFlash.value = d.flash || ""; dValid.value = d.valid || ""; dDesc.value = d.desc || "";
+    };
+    window.deleteDeal = function(i) {
+      state.deals.splice(i, 1);
+      if (editDealIdx === i) editDealIdx = null;
+      saveState("Акцијата е избришана");
+    };
+
+    function clearStoreForm() {
+      editStoreIdx = null;
+      sName.value = ""; sFloor.value = "-1"; sCat.value = ""; sWk.value = "10:00 – 22:00"; sSun.value = "10:00 – 20:00";
+    }
+    function clearDealForm() {
+      editDealIdx = null;
+      dStore.value = ""; dFloor.value = "-1"; dBadge.value = ""; dFlash.value = ""; dValid.value = "До недела"; dDesc.value = "";
+    }
+
+    function renderAll() {
+      renderDeals();
+      renderStores();
+      renderEditorLists();
+    }
+
+    toggleEditorBtn.addEventListener("click", () => editorPanel.classList.toggle("open"));
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        storeEditor.style.display = tab === "stores" ? "block" : "none";
+        dealEditor.style.display = tab === "deals" ? "block" : "none";
+      });
+    });
+
+    saveStoreBtn.addEventListener("click", () => {
+      const name = sName.value.trim();
+      if (!name) return showToast("Внеси име на локал");
+      const obj = { name, floor: sFloor.value, cat: sCat.value.trim() || "Локал", wk: sWk.value.trim() || "10:00 – 22:00", sun: sSun.value.trim() || "10:00 – 20:00" };
+      if (editStoreIdx !== null) state.stores[editStoreIdx] = obj;
+      else state.stores.push(obj);
+      clearStoreForm();
+      saveState("Локалот е зачуван");
+    });
+    cancelStoreBtn.addEventListener("click", clearStoreForm);
+
+    saveDealBtn.addEventListener("click", () => {
+      const store = dStore.value.trim();
+      if (!store) return showToast("Внеси бренд за акцијата");
+      const obj = { store, floor: dFloor.value, badge: dBadge.value.trim() || "Акција", flash: dFlash.value.trim(), valid: dValid.value.trim() || "До недела", desc: dDesc.value.trim() };
+      if (editDealIdx !== null) state.deals[editDealIdx] = obj;
+      else state.deals.push(obj);
+      clearDealForm();
+      saveState("Акцијата е зачувана");
+    });
+    cancelDealBtn.addEventListener("click", clearDealForm);
+
+    downloadHtmlBtn.addEventListener("click", () => {
+      const serialized = JSON.stringify(state).replace(/</g, "\\u003c");
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#editorPanel")?.classList.remove("open");
+      const htmlOut = "<!DOCTYPE html>\n" + clone.outerHTML.replace(
+        "const DEFAULT_DATA = {",
+        `const DEFAULT_DATA = ${serialized}; const __UNUSED = {`
+      );
+      const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Преземен е нов index.html");
+    });
+
+    exportJsonBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kmall-data.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    resetDataBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_DATA);
+      renderAll();
+      showToast("Вратени се почетните податоци");
+    });
+
+    filters.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeFloor = btn.dataset.floor;
+      renderDeals();
+      renderStores();
+    });
+
+    searchInput.addEventListener("input", e => {
+      queryText = e.target.value.trim().toLowerCase();
+      renderDeals();
+      renderStores();
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Линкот е копиран");
+      } catch (_) {}
+    });
+
+    clearStoreForm();
+    clearDealForm();
+    renderAll();
+  </script>
+
+</body></html>
